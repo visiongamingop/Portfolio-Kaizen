@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      (function() {
+        try {
+          let target = window;
+          let descriptor = Object.getOwnPropertyDescriptor(target, 'fetch');
+          if (!descriptor) {
+            target = Object.getPrototypeOf(window);
+            descriptor = Object.getOwnPropertyDescriptor(target, 'fetch');
+          }
+          if (!descriptor && window.constructor && window.constructor.prototype) {
+            target = window.constructor.prototype;
+            descriptor = Object.getOwnPropertyDescriptor(target, 'fetch');
+          }
+          
+          if (descriptor && (descriptor.configurable || descriptor.writable === undefined)) {
+            let currentFetch = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get() {
+                return currentFetch;
+              },
+              set(value) {
+                currentFetch = value;
+              }
+            });
+          } else if (!descriptor) {
+            let currentFetch = window.fetch;
+            try {
+              Object.defineProperty(window, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get() {
+                  return currentFetch;
+                },
+                set(value) {
+                  currentFetch = value;
+                }
+              });
+            } catch (err) {}
+          }
+        } catch (e) {
+          console.warn('Failed to define fetch setter:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
